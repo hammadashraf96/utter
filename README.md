@@ -5,7 +5,7 @@
   <img alt="Speech to text" src="https://img.shields.io/badge/speech--to--text-faster--whisper%20(local)-22d3ee">
   <img alt="Cost" src="https://img.shields.io/badge/cost-free-4ade80">
   <img alt="Claude" src="https://img.shields.io/badge/polish-Claude%20(optional)-d97757?logo=anthropic&logoColor=white">
-  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555">
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS-555">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-yellow">
 </p>
 
@@ -42,6 +42,11 @@ flowchart LR
     F --> G["📋 Paste into the<br/>focused app"]
     G --> H[("📜 Local history<br/>optional")]
 ```
+
+## 📱 iPhone
+
+There's an iOS version too: an app plus an **Utter keyboard** that types your dictation into any app,
+with Whisper running on the iPhone itself. See **[ios/README.md](ios/README.md)** to build it on your Mac.
 
 ## 🚀 Install (Windows)
 
