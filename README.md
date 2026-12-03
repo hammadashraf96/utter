@@ -43,10 +43,12 @@ flowchart LR
     G --> H[("📜 Local history<br/>optional")]
 ```
 
-## 📱 iPhone
+## 📱 iPhone and 🖥️ native Mac app
 
-There's an iOS version too: an app plus an **Utter keyboard** that types your dictation into any app,
-with Whisper running on the iPhone itself. See **[ios/README.md](ios/README.md)** to build it on your Mac.
+- **iPhone:** an app plus an **Utter keyboard** that types your dictation into any app, with Whisper running on the phone.
+- **Mac:** a native menu bar app. Hold **Right Option**, speak, release; Whisper runs on Apple silicon via WhisperKit.
+
+Both build from one Xcode project: see **[ios/README.md](ios/README.md)**. (The Python version below also runs on macOS.)
 
 ## 🚀 Install (Windows)
 
