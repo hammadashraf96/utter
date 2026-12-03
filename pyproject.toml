@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utter"
+version = "0.1.0"
+description = "Free, local push-to-talk dictation: hold a key, speak, and clean text is typed into any app."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Hammad Ashraf" }]
+requires-python = ">=3.11"
+dependencies = [
+  "faster-whisper>=1.1",
+  "sounddevice>=0.5",
+  "numpy>=1.26",
+  "pynput>=1.7",
+  "pyperclip>=1.9",
+  "pystray>=0.19",
+  "pillow>=10",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.80"]
+gpu = ["nvidia-cublas-cu12", "nvidia-cudnn-cu12>=9,<10"]
+
+[project.scripts]
+utter = "utter.app:main"
+
+[tool.setuptools]
+packages = ["utter"]
