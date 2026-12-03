@@ -1,4 +1,22 @@
-# Utter for iPhone
+# Utter for iPhone and Mac
+
+This folder holds both Apple apps: the **iPhone app + keyboard** and a native **Mac menu bar app**. One Xcode project, shared Whisper, cleanup and Claude code.
+
+## 🖥️ Mac menu bar app
+
+Works like the Windows version: **hold Right Option ⌥ anywhere, speak, release**, and clean text is pasted into the focused app. It lives in the menu bar (no Dock icon); the icon shows the state.
+
+1. Generate and open the project as below, select the **UtterMac** scheme, set your **Team**, and press **Run**.
+2. Allow **Microphone** when asked.
+3. Allow **Accessibility**: System Settings → Privacy & Security → Accessibility → turn on **Utter**. This is what lets it notice the hotkey in other apps and paste for you. The menu shows a button that takes you there.
+4. Change the hotkey (Right Option, Right Command, Right Control or Fn), sounds, Whisper model and Claude key under **Settings…** in the menu.
+
+Tips: pressing another key while holding the hotkey cancels (so ⌥-shortcuts still work). After rebuilding in Xcode, macOS may forget the Accessibility permission: toggle Utter off and on again in that list.
+To keep it running, copy the built app to `/Applications` (Xcode → Product → Show Build Folder) and add it under System Settings → General → Login Items.
+
+---
+
+## 📱 iPhone app
 
 The iOS version of Utter: tap, speak, and clean text is typed into any app.
 Speech is transcribed **on the iPhone** with [WhisperKit](https://github.com/argmaxinc/argmax-oss-swift)
@@ -71,6 +89,10 @@ at the bottom of the main screen. If Claude can't be reached, Utter uses the fre
 | `UtterKeyboard/KeyboardViewController.swift` | The keyboard: mic key, space, delete, return, globe |
 | `Shared/Cleanup.swift` | Free local cleanup (Swift port of `utter/cleanup.py`) |
 | `Shared/SharedStore.swift` | App ↔ keyboard hand-off via App Group + Darwin notifications |
+| `Mac/UtterMacApp.swift` | Mac menu bar UI and settings |
+| `Mac/MacDictation.swift` | Mac hold-to-talk flow: record → transcribe → clean → polish → paste |
+| `Mac/HotkeyMonitor.swift` | System-wide modifier-key monitor (needs Accessibility) |
+| `Mac/MacSupport.swift` | Mac recorder, ⌘V paster, sounds |
 
 ## Known limits
 
