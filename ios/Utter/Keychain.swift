@@ -1,7 +1,7 @@
 import Foundation
 import Security
 
-/// Stores the Claude API key in the iOS Keychain (never in plain settings).
+/// Stores the Claude API key in the Keychain (never in plain settings). Shared by the iOS and Mac apps.
 enum Keychain {
     private static let service = "com.hammadashraf96.utter"
     private static let account = "anthropic-api-key"
@@ -21,7 +21,9 @@ enum Keychain {
         guard !value.isEmpty else { return }
         var add = base
         add[kSecValueData as String] = Data(value.utf8)
+        #if os(iOS)
         add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        #endif
         SecItemAdd(add as CFDictionary, nil)
     }
 }
