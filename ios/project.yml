@@ -5,6 +5,7 @@ options:
   bundleIdPrefix: com.hammadashraf96
   deploymentTarget:
     iOS: "17.0"
+    macOS: "14.0"
   createIntermediateGroups: true
 
 packages:
@@ -74,3 +75,35 @@ targets:
         # The keyboard opens the Utter app to record (keyboards can't use the mic).
         # That needs an API Apple marks extension-unsafe: fine for personal use, may fail App Store review.
         APPLICATION_EXTENSION_API_ONLY: NO
+
+  UtterMac:
+    type: application
+    platform: macOS
+    sources:
+      - Mac
+      - Shared/Cleanup.swift
+      - Utter/ClaudePolish.swift
+      - Utter/Keychain.swift
+      - Utter/Transcriber.swift
+    dependencies:
+      - package: ArgmaxOSS
+        product: WhisperKit
+    info:
+      path: Mac/Info.plist
+      properties:
+        CFBundleDisplayName: Utter
+        LSUIElement: true                 # menu bar only, no Dock icon
+        LSApplicationCategoryType: public.app-category.productivity
+        NSMicrophoneUsageDescription: Utter records your voice only while you hold the hotkey. Speech is transcribed on this Mac.
+    entitlements:
+      path: Mac/UtterMac.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+    settings:
+      base:
+        PRODUCT_NAME: Utter
+        PRODUCT_BUNDLE_IDENTIFIER: com.hammadashraf96.utter.mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        # Not sandboxed: watching a global hotkey and pasting into other apps isn't allowed in the sandbox.
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
