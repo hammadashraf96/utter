@@ -83,8 +83,8 @@ Both build from one Xcode project: see **[ios/README.md](ios/README.md)**. (The 
 | Right-click | Menu: Settings, Change shortcuts, History, Local / Claude, Pause Utter, Start with Windows, Quit |
 
 <p align="center">
-  <img src="docs/screenshots/tray-icon.png" alt="Utter's cyan waveform icon in the Windows notification area, next to the clock" width="345"><br>
-  <sub>Utter lives next to the clock, not on the taskbar</sub>
+  <img src="docs/screenshots/tray-tooltip.png" alt="Utter's cyan waveform icon next to the Windows clock, with its tooltip: Utter · Ready · Local cleanup, Hold Right Ctrl: talk, Ctrl+Alt+Space: hands-free, Ctrl+Alt+M: switch mode" width="390"><br>
+  <sub>Utter lives next to the clock, not on the taskbar. Hover to see your shortcuts</sub>
 </p>
 
 <table>
@@ -111,15 +111,6 @@ Both build from one Xcode project: see **[ios/README.md](ios/README.md)**. (The 
 | <img src="docs/screenshots/record-shortcut.png" alt="Press a shortcut dialog waiting for a key combination" width="384"><br><sub>Recording a new shortcut</sub> | <img src="docs/screenshots/history.png" alt="History window listing recent dictations with time, mode and text, and Copy and Clear history buttons" width="400"><br><sub>History: double-click to copy</sub> |
 
 </details>
-
-Hovering over the icon shows a tooltip like:
-
-```text
-Utter · Ready · Local cleanup
-Hold Right Ctrl: talk
-Ctrl+Alt+Space: hands-free
-Ctrl+Alt+M: switch mode
-```
 
 Problems (no microphone, model still loading, Claude unreachable) show up as Windows notifications.
 For troubleshooting, `utter-console` runs it with the log in the terminal; the log is also in
