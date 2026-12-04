@@ -1,0 +1,58 @@
+name: Windows release
+
+# Push a tag like v0.2.0 to build Utter.exe and attach it to a GitHub Release.
+# Pull requests and "Run workflow" (Actions tab) build it as a downloadable artifact without releasing.
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # create the release and upload the zip
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install Utter and PyInstaller
+        run: python -m pip install . pyinstaller
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build Utter.exe
+        run: python packaging/windows/build.py
+
+      - name: Check the tag matches the version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          version=$(python -c "import utter; print(utter.__version__)")
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME but utter.__version__ is $version"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Utter-windows-x64
+          path: dist/Utter-*-windows-x64.zip
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=packaging/windows/release-notes.md
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/Utter-*-windows-x64.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/Utter-*-windows-x64.zip \
+              --title "Utter $GITHUB_REF_NAME" --notes-file "$notes"
+          fi
