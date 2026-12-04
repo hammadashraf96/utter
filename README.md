@@ -117,7 +117,7 @@ The download runs on the CPU. For NVIDIA GPU speed, install from source instead.
 
 | | |
 |:---:|:---:|
-| <img src="docs/screenshots/settings-speech.png" alt="Speech tab: microphone, speech model, run on GPU or CPU, language" width="400"><br><sub>Speech: microphone, model, GPU / CPU, language</sub> | <img src="docs/screenshots/settings-cleanup.png" alt="Cleanup tab: local cleanup or Claude polish, Claude model, API key field with a link to get a key" width="400"><br><sub>Cleanup: local or Claude, API key</sub> |
+| <img src="docs/screenshots/settings-speech.png" alt="Speech tab: language set to Urdu in English letters, speech model switched to small, with a note explaining the switch" width="400"><br><sub>Speech: language, model, microphone, GPU / CPU</sub> | <img src="docs/screenshots/settings-cleanup.png" alt="Cleanup tab: local cleanup or Claude polish, Claude model, API key field with a link to get a key" width="400"><br><sub>Cleanup: local or Claude, API key</sub> |
 | <img src="docs/screenshots/settings-vocabulary.png" alt="Vocabulary tab: words to expect, and fixes written as what Whisper writes = what you want" width="400"><br><sub>Vocabulary: words to expect and fixes</sub> | <img src="docs/screenshots/settings-general.png" alt="General tab: beep, restore clipboard, keep history, start with Windows, and buttons for history, log and settings file" width="400"><br><sub>General: sounds, clipboard, history, start-up</sub> |
 | <img src="docs/screenshots/record-shortcut.png" alt="Press a shortcut dialog waiting for a key combination" width="384"><br><sub>Recording a new shortcut</sub> | <img src="docs/screenshots/history.png" alt="History window listing recent dictations with time, mode and text, and Copy and Clear history buttons" width="400"><br><sub>History: double-click to copy</sub> |
 
@@ -153,6 +153,19 @@ its deliberate repeats ("dheere dheere") and gets "۔" at the end; "new line" / 
 work in both Urdu modes; other languages get spacing and your vocabulary fixes only.
 
 For Urdu, `small` runs on any PC; `medium` or `large-v3-turbo` are more accurate (best with an NVIDIA GPU).
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="45%">
+      <img src="docs/screenshots/language-list.png" alt="Language list in Settings: English, Urdu, Urdu in English letters (Kya haal hai?) and Detect automatically at the top, then every other language" width="355"><br>
+      <sub>Urdu and Roman Urdu at the top of the language list</sub>
+    </td>
+    <td align="center" valign="top" width="55%">
+      <img src="docs/screenshots/history-urdu.png" alt="History window showing the same Urdu sentences typed in Urdu script and in Roman Urdu" width="440"><br>
+      <sub>Real results from Urdu test recordings (Google FLEURS) in both Urdu modes</sub>
+    </td>
+  </tr>
+</table>
 
 ## ✍️ Claude polish mode
 
