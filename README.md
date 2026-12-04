@@ -130,6 +130,30 @@ Settings → General → **Open log**.
 **macOS / Linux:** same steps with `pip install .`. On macOS, allow your terminal under
 System Settings → Privacy & Security → **Accessibility** and **Microphone**.
 
+## 🌍 Languages and Roman Urdu
+
+Settings → **Speech** → **Language** lists all 99 languages Whisper knows. Picking one switches to a
+model that understands it (the `.en` models are English-only); the model downloads once, then works offline.
+
+| Language setting | You say | Utter types |
+|---|---|---|
+| English | "what's up" | What's up? |
+| Urdu (اردو) | "kya haal hai" | کیا حال ہے؟ |
+| **Urdu in English letters** | "kya haal hai" | Kya haal hai? |
+
+**Roman Urdu** isn't a Whisper language, so Utter runs Whisper in English mode with a Roman Urdu example
+as its prompt, which makes it write what it hears in Latin letters. Now and then Whisper translates a
+sentence to English instead; Utter notices (the words read as English while Whisper's own detector says
+the speech was Urdu) and redoes that sentence through Hindi, whose Devanagari spelling converts cleanly to
+Roman letters. English sentences you say on purpose stay English. On 30 Google FLEURS Urdu clips this gave
+Roman Urdu for all 30 with the `small` model. Claude polish, when on, keeps it in Roman Urdu and tidies spelling.
+
+The free local cleanup follows the language: English gets filler, stutter and capital fixes; Urdu keeps
+its deliberate repeats ("dheere dheere") and gets "۔" at the end; "new line" / "nayi line" / "نئی لائن"
+work in both Urdu modes; other languages get spacing and your vocabulary fixes only.
+
+For Urdu, `small` runs on any PC; `medium` or `large-v3-turbo` are more accurate (best with an NVIDIA GPU).
+
 ## ✍️ Claude polish mode
 
 1. Get an API key at [console.anthropic.com](https://console.anthropic.com).
@@ -184,7 +208,9 @@ python -m unittest discover -s tests -v
 | `utter/winutil.py` | Start with Windows, single instance, tray placement |
 | `utter/recorder.py` | Microphone capture |
 | `utter/transcriber.py` | faster-whisper with automatic GPU → CPU fallback |
-| `utter/cleanup.py` | Free local cleanup rules |
+| `utter/cleanup.py` | Free local cleanup rules, per language |
+| `utter/languages.py` | Language list, Roman Urdu prompt and English-translation check |
+| `utter/roman.py` | Devanagari → Roman Urdu letters (fallback for Roman Urdu mode) |
 | `utter/polish.py` | Optional Claude polish with safe fallbacks |
 | `utter/output.py` | Clipboard paste into the focused app, beeps |
 | `utter/config.py` | Settings file and Claude key storage |
