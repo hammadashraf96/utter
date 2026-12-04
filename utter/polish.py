@@ -23,15 +23,29 @@ def _get_client():
     global _client
     if _client is None:
         import anthropic  # imported lazily so local mode never needs it
-        _client = anthropic.Anthropic(timeout=20.0, max_retries=1)
+
+        from .config import get_api_key
+        _client = anthropic.Anthropic(api_key=get_api_key() or None, timeout=20.0, max_retries=1)
     return _client
 
 
-def polish(text: str, model: str) -> str:
-    """Return Claude's cleaned version of `text`, or `text` unchanged if anything goes wrong."""
+def reset_client() -> None:
+    """Forget the client so the next call picks up a changed API key."""
+    global _client
+    _client = None
+
+
+def polish(text: str, model: str) -> tuple[str, str | None]:
+    """Claude's cleaned version of `text`, plus a problem message.
+
+    On any problem the text comes back unchanged with a short reason, so dictation never fails.
+    """
     if not text.strip():
-        return text
-    import anthropic
+        return text, None
+    try:
+        import anthropic
+    except ImportError:
+        return text, "Claude polish needs the anthropic package: pip install \"utter[claude]\""
     try:
         params = dict(
             model=model,
@@ -46,20 +60,22 @@ def polish(text: str, model: str) -> str:
         else:
             response = _get_client().messages.create(**params)
     except anthropic.AuthenticationError:
-        log.warning("Claude: invalid or missing ANTHROPIC_API_KEY, using local cleanup")
-        return text
+        return _fallback(text, "Claude API key is missing or not valid. Add it in Settings > Cleanup.")
     except anthropic.RateLimitError:
-        log.warning("Claude: rate limited, using local cleanup")
-        return text
+        return _fallback(text, "Claude is rate limited right now.")
     except anthropic.APIStatusError as e:
-        log.warning("Claude: API error %s, using local cleanup", e.status_code)
-        return text
+        return _fallback(text, f"Claude returned an error ({e.status_code}).")
     except anthropic.APIConnectionError:
-        log.warning("Claude: no connection, using local cleanup")
-        return text
+        return _fallback(text, "Couldn't reach Claude (no connection).")
+    except TypeError as e:  # e.g. no API key at all: the SDK refuses to build the request
+        return _fallback(text, f"Claude isn't set up: {e}")
 
     if response.stop_reason == "refusal":
-        log.warning("Claude declined this text, using local cleanup")
-        return text
+        return _fallback(text, "Claude declined this text.")
     out = "".join(b.text for b in response.content if b.type == "text").strip()
-    return out or text
+    return (out or text), None
+
+
+def _fallback(text: str, problem: str) -> tuple[str, str]:
+    log.warning("%s Used local cleanup instead.", problem)
+    return text, problem + " Used local cleanup instead."
