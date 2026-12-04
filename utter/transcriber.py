@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import sys
 
 import numpy as np
 
@@ -20,8 +21,9 @@ class Transcriber:
             # first transcription, so _load() runs a warm-up and any failure lands here.
             if device == "cpu":
                 raise
-            log.warning("Whisper on %s failed (%s); falling back to CPU. "
-                        "For GPU speed install the CUDA libraries: pip install \"utter[gpu]\"", device, e)
+            hint = ("" if getattr(sys, "frozen", False)  # Utter.exe: nothing to pip install
+                    else ' For GPU speed install the CUDA libraries: pip install "utter[gpu]"')
+            log.warning("Whisper on %s failed (%s); using the CPU instead.%s", device, e, hint)
             self.model = self._load(model, "cpu", "int8")
             self.device = "cpu"
         log.info("Whisper model %s ready on %s", model, self.device)
