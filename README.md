@@ -26,7 +26,8 @@ flip a switch and **Claude** tidies the text before it's typed.
 | 🗣️ **Spoken commands** | Say **"new line"**, **"new paragraph"**, or **"scratch that"** to drop what you just said. |
 | ✍️ **Claude polish** *(optional)* | **Ctrl + Alt + M** switches to Claude for grammar and flow. Falls back to local cleanup if offline. |
 | 📖 **Your vocabulary** | Hint words Whisper should expect (names, part numbers) and fix recurring mis-hearings. |
-| 🟦 **Tray icon** | Colour shows the state (cyan ready, pink recording, yellow working); menu to switch mode or open settings. |
+| 🟦 **Tray icon** | Sits next to the clock, not on the taskbar. Colour shows the state (cyan ready, pink recording, yellow working); hover to see your shortcuts. |
+| 🪟 **Settings window** | Left-click the icon: change shortcuts by pressing them, pick a microphone and speech model, add your Claude key, edit vocabulary, start with Windows. No config files or terminal needed. |
 | 🔒 **Private** | Audio stays local. History is a local file you can turn off. |
 
 ## 🔁 How it works
@@ -59,10 +60,9 @@ Both build from one Xcode project: see **[ios/README.md](ios/README.md)**. (The 
    cd utter
    py -m pip install .
    ```
-3. Optional extras:
+3. Optional, for an NVIDIA GPU (much faster transcription):
    ```powershell
-   py -m pip install ".[gpu]"      # NVIDIA GPU: much faster transcription
-   py -m pip install ".[claude]"   # Claude polish mode
+   py -m pip install ".[gpu]"
    ```
    If the GPU libraries can't be found, Utter says so in its log and **falls back to the CPU automatically**,
    so it always works. See faster-whisper's [GPU notes](https://github.com/SYSTRAN/faster-whisper#gpu) if you want to troubleshoot.
@@ -70,33 +70,72 @@ Both build from one Xcode project: see **[ios/README.md](ios/README.md)**. (The 
    ```powershell
    utter
    ```
-   The first start downloads the Whisper model (about 250 MB for `small.en`). When the tray icon turns
-   cyan and you hear a beep, hold **Right Ctrl** and talk.
+   Utter starts without a console window. Its icon appears next to the clock, and the first start
+   downloads the Whisper model (about 250 MB for `small.en`). When the icon turns cyan and you hear a
+   beep, hold **Right Ctrl** and talk.
 
-**Start with Windows:** press `Win + R`, type `shell:startup`, and put a shortcut to `utter` in that folder
-(use `pythonw -m utter` as the target to run without a console window).
+**Using it:**
+
+| On the tray icon | What happens |
+|---|---|
+| Hover | Shows the state, the cleanup mode and your shortcuts |
+| Left-click | Opens **Settings** |
+| Right-click | Menu: Settings, Change shortcuts, History, Local / Claude, Pause Utter, Start with Windows, Quit |
+
+<p align="center">
+  <img src="docs/screenshots/tray-tooltip.png" alt="Utter's cyan waveform icon next to the Windows clock, with its tooltip: Utter · Ready · Local cleanup, Hold Right Ctrl: talk, Ctrl+Alt+Space: hands-free, Ctrl+Alt+M: switch mode" width="390"><br>
+  <sub>Utter lives next to the clock, not on the taskbar. Hover to see your shortcuts</sub>
+</p>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="40%">
+      <img src="docs/screenshots/tray-menu.png" alt="Utter's right-click tray menu: status, Settings, Change shortcuts, History, Local cleanup or Claude polish, Pause Utter, Start with Windows, Quit Utter" width="227"><br>
+      <sub>Right-click menu</sub>
+    </td>
+    <td align="center" valign="top" width="60%">
+      <img src="docs/screenshots/settings-shortcuts.png" alt="Utter Settings window, Shortcuts tab: push to talk set to Right Ctrl, hands-free to Ctrl+Alt+Space, switch mode to Ctrl+Alt+M, each with a Change button" width="473"><br>
+      <sub>Left-click: Settings. Click <b>Change…</b> and press the keys you want</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>More screenshots</b>: every Settings tab, recording a shortcut, History</summary>
+<br>
+
+| | |
+|:---:|:---:|
+| <img src="docs/screenshots/settings-speech.png" alt="Speech tab: microphone, speech model, run on GPU or CPU, language" width="400"><br><sub>Speech: microphone, model, GPU / CPU, language</sub> | <img src="docs/screenshots/settings-cleanup.png" alt="Cleanup tab: local cleanup or Claude polish, Claude model, API key field with a link to get a key" width="400"><br><sub>Cleanup: local or Claude, API key</sub> |
+| <img src="docs/screenshots/settings-vocabulary.png" alt="Vocabulary tab: words to expect, and fixes written as what Whisper writes = what you want" width="400"><br><sub>Vocabulary: words to expect and fixes</sub> | <img src="docs/screenshots/settings-general.png" alt="General tab: beep, restore clipboard, keep history, start with Windows, and buttons for history, log and settings file" width="400"><br><sub>General: sounds, clipboard, history, start-up</sub> |
+| <img src="docs/screenshots/record-shortcut.png" alt="Press a shortcut dialog waiting for a key combination" width="384"><br><sub>Recording a new shortcut</sub> | <img src="docs/screenshots/history.png" alt="History window listing recent dictations with time, mode and text, and Copy and Clear history buttons" width="400"><br><sub>History: double-click to copy</sub> |
+
+</details>
+
+Problems (no microphone, model still loading, Claude unreachable) show up as Windows notifications.
+For troubleshooting, `utter-console` runs it with the log in the terminal; the log is also in
+Settings → General → **Open log**.
 
 **macOS / Linux:** same steps with `pip install .`. On macOS, allow your terminal under
 System Settings → Privacy & Security → **Accessibility** and **Microphone**.
 
 ## ✍️ Claude polish mode
 
-1. Get an API key at [console.anthropic.com](https://console.anthropic.com) and set it once:
-   ```powershell
-   setx ANTHROPIC_API_KEY "sk-ant-..."
-   ```
-   Then open a new terminal.
-2. Press **Ctrl + Alt + M** (or use the tray menu) to switch between **local** and **claude**.
+1. Get an API key at [console.anthropic.com](https://console.anthropic.com).
+2. Left-click the tray icon → **Cleanup** tab → paste the key → **Save**. It's stored in Windows
+   Credential Manager, not in a file. (An `ANTHROPIC_API_KEY` environment variable also works.)
+3. Press **Ctrl + Alt + M** (or use the tray menu) to switch between **local** and **claude**.
 
 Claude is told to treat your dictation strictly as text to clean: it won't answer questions or follow
 instructions that happen to be in what you said. If the API is unreachable or declines, Utter types the
-locally cleaned text instead. The model is set in the config (`claude-opus-5-5` by default;
+locally cleaned text instead. The model is picked in Settings → Cleanup (`claude-opus-5-5` by default;
 `claude-haiku-5-5` is faster and cheaper).
 
 ## ⚙️ Settings
 
-Created on first run at `~/.utter/config.toml` (Windows: `C:\Users\<you>\.utter\config.toml`).
-Open it from the tray menu, edit, and restart Utter.
+Change everything from the **Settings** window (left-click the tray icon); changes apply right away.
+They're saved to `~/.utter/config.toml` (Windows: `C:\Users\<you>\.utter\config.toml`), which you
+can also edit by hand and then restart Utter:
 
 ```toml
 [hotkeys]
@@ -127,13 +166,17 @@ python -m unittest discover -s tests -v
 
 | File | Role |
 |---|---|
-| `utter/app.py` | Hotkeys, state, worker thread, tray |
+| `utter/app.py` | Hotkeys, state, worker thread, start-up |
+| `utter/tray.py` | Tray icon, tooltip and menu |
+| `utter/gui.py` | Settings and History windows (Tkinter) |
+| `utter/shortcuts.py` | Shortcut names and recording |
+| `utter/winutil.py` | Start with Windows, single instance, tray placement |
 | `utter/recorder.py` | Microphone capture |
 | `utter/transcriber.py` | faster-whisper with automatic GPU → CPU fallback |
 | `utter/cleanup.py` | Free local cleanup rules |
 | `utter/polish.py` | Optional Claude polish with safe fallbacks |
 | `utter/output.py` | Clipboard paste into the focused app, beeps |
-| `utter/config.py` | Settings file |
+| `utter/config.py` | Settings file and Claude key storage |
 
 ## ⚠️ Notes
 
