@@ -12,7 +12,7 @@ import webbrowser
 from tkinter import messagebox, ttk
 from typing import TYPE_CHECKING
 
-from . import config, winutil
+from . import config, languages, winutil
 from .shortcuts import (MODIFIERS, build_combo, combo_key_from_tk, combo_label, hold_key_from_tk,
                         key_label)
 
@@ -31,12 +31,7 @@ MODELS = [
     ("medium", "more accurate, any language"),
 ]
 DEVICES = [("auto", "Automatic (NVIDIA GPU if it works, else CPU)"), ("cuda", "NVIDIA GPU"), ("cpu", "CPU only")]
-LANGUAGES = [
-    ("", "Detect automatically"), ("en", "English"), ("ur", "Urdu"), ("hi", "Hindi"), ("ar", "Arabic"),
-    ("es", "Spanish"), ("fr", "French"), ("de", "German"), ("pt", "Portuguese"), ("it", "Italian"),
-    ("nl", "Dutch"), ("tr", "Turkish"), ("ru", "Russian"), ("zh", "Chinese"), ("ja", "Japanese"),
-    ("ko", "Korean"),
-]
+LANGUAGES = languages.choices()
 CLAUDE_MODELS = [
     ("claude-opus-5-5", "best wording"),
     ("claude-sonnet-5-5", "balanced"),
@@ -172,16 +167,39 @@ class SettingsWindow:
         lang_labels, lang_now = _choices(LANGUAGES, cfg.language or "")
         self.lang_var = tk.StringVar(value=lang_now)
 
-        rows = [("Microphone", self.mic_var, mic_values), ("Speech model", self.model_var, model_labels),
-                ("Run on", self.device_var, dev_labels), ("Language", self.lang_var, lang_labels)]
+        rows = [("Language", self.lang_var, lang_labels), ("Speech model", self.model_var, model_labels),
+                ("Microphone", self.mic_var, mic_values), ("Run on", self.device_var, dev_labels)]
+        boxes = {}
         for r, (title, var, values) in enumerate(rows):
             ttk.Label(f, text=title).grid(row=r, column=0, sticky="w", pady=6)
-            ttk.Combobox(f, textvariable=var, values=values, state="readonly", width=48).grid(
-                row=r, column=1, sticky="w", padx=(12, 0))
+            boxes[title] = ttk.Combobox(f, textvariable=var, values=values, state="readonly", width=48,
+                                        height=16)
+            boxes[title].grid(row=r, column=1, sticky="w", padx=(12, 0))
+        self.speech_note = tk.StringVar()
+        ttk.Label(f, textvariable=self.speech_note, wraplength=px(f, 440), foreground="#0a64c8",
+                  justify="left").grid(row=4, column=0, columnspan=2, sticky="w", pady=(10, 0))
         ttk.Label(f, wraplength=px(f, 440), foreground="#666", justify="left",
-                  text="Models ending in .en understand English only. Changing the model reloads it "
-                       "(a new model downloads once, then works offline).").grid(
-            row=4, column=0, columnspan=2, sticky="w", pady=(14, 0))
+                  text="Models ending in .en understand English only; Utter switches to a model that knows "
+                       "your language when you pick one. For Urdu, small works on any PC; medium or "
+                       "large-v3-turbo are more accurate. A new model downloads once, then works offline.").grid(
+            row=5, column=0, columnspan=2, sticky="w", pady=(8, 0))
+        boxes["Language"].bind("<<ComboboxSelected>>", lambda e: self._match_model_to_language())
+        boxes["Speech model"].bind("<<ComboboxSelected>>", lambda e: self._match_model_to_language())
+
+    def _match_model_to_language(self) -> str:
+        """Swap an English-only model for its multilingual twin when the language needs it."""
+        lang = _value(self.lang_var.get(), LANGUAGES) or None
+        model = _value(self.model_var.get(), MODELS)
+        if languages.needs_multilingual(lang) and model.endswith(".en"):
+            model = languages.multilingual_model(model)
+            labels, label = _choices(MODELS, model)
+            self.model_var.set(label)
+            self.speech_note.set(f"Switched the speech model to {model}: the .en models understand English only.")
+        elif lang == languages.ROMAN_URDU:
+            self.speech_note.set('Speak Urdu; Utter types it in English letters, like "Kya haal hai?"')
+        else:
+            self.speech_note.set("")
+        return model
 
     def _build_cleanup(self, f: ttk.Frame, cfg: config.Config) -> None:
         self.mode_var = tk.StringVar(value=cfg.mode)
@@ -336,7 +354,7 @@ class SettingsWindow:
             cfg,
             push_to_talk=self.ptt, hands_free=self.hf, toggle_mode=self.tm,
             microphone="" if mic == DEFAULT_MIC else mic,
-            model=_value(self.model_var.get(), MODELS),
+            model=self._match_model_to_language(),
             device=_value(self.device_var.get(), DEVICES),
             language=_value(self.lang_var.get(), LANGUAGES) or None,
             mode=self.mode_var.get(),
@@ -346,9 +364,6 @@ class SettingsWindow:
             replace=replace,
         )
         problem = config.check(new)
-        if not problem and new.model.endswith(".en") and new.language not in ("en", None):
-            problem = (f'"{new.model}" only understands English. Pick a model without ".en" '
-                       "to dictate in another language.")
         if problem:
             messagebox.showerror("Utter", problem, parent=self.win)
             return

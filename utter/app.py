@@ -266,12 +266,12 @@ class Utter:
             audio = self.jobs.get()
             t0 = time.perf_counter()
             try:
-                raw = self.transcriber.transcribe(audio)
-                text = cleanup.clean(raw, self.cfg.replace)
+                raw, language = self.transcriber.transcribe(audio)
+                text = cleanup.clean(raw, self.cfg.replace, language)
                 mode = self.mode
                 if mode == "claude" and text:
                     from .polish import polish
-                    text, problem = polish(text, self.cfg.claude_model)
+                    text, problem = polish(text, self.cfg.claude_model, language)
                     if problem:
                         self.notify(problem)
                 if text:
@@ -302,7 +302,9 @@ class Utter:
             if reload:
                 self.notify(f"Loading the {cfg.model} speech model…")
             try:
-                transcriber = Transcriber(cfg.model, cfg.device, cfg.language, cfg.hints)
+                from .languages import multilingual_model, needs_multilingual
+                model = multilingual_model(cfg.model) if needs_multilingual(cfg.language) else cfg.model
+                transcriber = Transcriber(model, cfg.device, cfg.language, cfg.hints)
             except Exception as e:
                 log.exception("Could not load the Whisper model")
                 self.sound("error")
