@@ -53,6 +53,17 @@ Both build from one Xcode project: see **[ios/README.md](ios/README.md)**. (The 
 
 ## 🚀 Install (Windows)
 
+### Download (easiest, no Python)
+
+1. Download **`Utter-…-windows-x64.zip`** from the [latest release](https://github.com/hammadashraf96/utter/releases/latest).
+2. Extract it, keep the `Utter` folder somewhere permanent, and double-click **`Utter.exe`**.
+   If Windows says *"Windows protected your PC"* (the app isn't code-signed), click **More info → Run anyway**.
+3. Turn on **Start with Windows** in Settings if you want it running all the time.
+
+The download runs on the CPU. For NVIDIA GPU speed, install from source instead.
+
+### From source
+
 1. Install **Python 3.11+** from [python.org](https://www.python.org/downloads/) (tick "Add python.exe to PATH").
 2. In a terminal:
    ```powershell
@@ -177,6 +188,8 @@ python -m unittest discover -s tests -v
 | `utter/polish.py` | Optional Claude polish with safe fallbacks |
 | `utter/output.py` | Clipboard paste into the focused app, beeps |
 | `utter/config.py` | Settings file and Claude key storage |
+| `packaging/windows/` | Builds `Utter.exe` with PyInstaller (`py packaging/windows/build.py`) |
+| `.github/workflows/release-windows.yml` | Pushing a `v*` tag builds `Utter.exe` and publishes the release |
 
 ## ⚠️ Notes
 
