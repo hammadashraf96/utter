@@ -18,14 +18,20 @@ dependencies = [
   "pyperclip>=1.9",
   "pystray>=0.19",
   "pillow>=10",
+  "keyring>=25",        # Claude API key in Windows Credential Manager / the system keychain
+  "anthropic>=0.80",    # Claude polish (only used when you switch it on)
 ]
 
 [project.optional-dependencies]
 claude = ["anthropic>=0.80"]
 gpu = ["nvidia-cublas-cu12", "nvidia-cudnn-cu12>=9,<10"]
 
-[project.scripts]
+# "utter" starts without a console window; "utter-console" shows the log in the terminal.
+[project.gui-scripts]
 utter = "utter.app:main"
+
+[project.scripts]
+utter-console = "utter.app:main"
 
 [tool.setuptools]
 packages = ["utter"]
