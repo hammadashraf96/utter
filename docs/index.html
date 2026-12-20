@@ -7,7 +7,7 @@
 <meta name="description" content="Hold a key, speak, let go, and clean text is typed into the app you are in. Free, and speech recognition runs on your own computer.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 13v6M12 9v14M17 5v22M22 10v12M27 14v4' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,13 +28,14 @@
         <div class="heard"><p class="state" id="state">Example</p><p id="raw">um, can we we move the review to Friday? I need uh one more day on the report.</p></div>
         <div class="wave" id="wave" aria-hidden="true"></div>
         <button type="button" class="key" id="hold" hidden>Hold to talk</button>
-        <p class="hint" id="hint" hidden>Press and hold the button, or hold Right Ctrl. This demo plays sample speech and doesn’t use your microphone.</p>
+        <p class="hint" id="hint" hidden>Hold the button, or Right Ctrl, while you speak English. Whisper runs in your browser, so your voice stays on this device. The first use downloads about 80 MB.</p>
+        <button type="button" class="mic-off" id="micOff" hidden>Turn off microphone</button>
       </div>
     </div>
   </section>
 </main>
 <footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> <a href="https://github.com/lucasmarkes/hairline">Line drawing by Hairline</a></p></div></footer>
-<script src="clean.js?v=1"></script>
-<script src="demo.js?v=1"></script>
+<script src="clean.js?v=2"></script>
+<script src="demo.js?v=2"></script>
 </body>
 </html>
