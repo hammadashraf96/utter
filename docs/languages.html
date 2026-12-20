@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Languages | Utter</title>
+<meta name="description" content="Dictate in 99 languages, including Urdu script and Urdu in English letters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 13v6M12 9v14M17 5v22M22 10v12M27 14v4' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 13v6M11 9v14M17 5v22M23 10v12M29 14v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Utter</a>
+  <nav aria-label="Pages"><a href="try.html">Try it</a><a href="settings.html">Settings</a><a href="languages.html" aria-current="page">Languages</a><a href="how.html">How it works</a><a href="install.html">Install</a></nav>
+</div></header>
+<main id="main" class="page container">
+  <h1 class="title">Languages</h1>
+  <p class="lead">Utter lists all 99 languages Whisper knows. The model for a language downloads once, then works offline.</p>
+  <div class="side" data-pick="Languages">
+<div class="panel" data-name="English"><h2>English</h2><dl class="say"><div><dt>You say</dt><dd>what’s up</dd></div><div><dt>Utter types</dt><dd>What’s up?</dd></div></dl><p>English gets every cleanup rule: fillers, stutters, capitals and full stops.</p></div>
+<div class="panel" data-name="Urdu"><h2>Urdu</h2><dl class="say"><div><dt>You say</dt><dd>kya haal hai</dd></div><div><dt>Utter types</dt><dd lang="ur" dir="rtl">کیا حال ہے؟</dd></div></dl><p>Deliberate repeats such as “dheere dheere” are kept. The small model runs on any PC; medium and large-v3-turbo are more accurate.</p><img src="screenshots/history-urdu.png" alt="History window with Urdu sentences in Urdu script and in English letters" width="1142" height="676" loading="lazy"></div>
+<div class="panel" data-name="Urdu in English letters"><h2>Urdu in English letters</h2><dl class="say"><div><dt>You say</dt><dd>kya haal hai</dd></div><div><dt>Utter types</dt><dd>Kya haal hai?</dd></div></dl><p>Whisper has no Roman Urdu mode, so Utter gives it a Roman Urdu example to follow. If Whisper translates a sentence to English instead, Utter notices and redoes it.</p><p>On 30 Urdu clips from Google FLEURS, all 30 came out in Roman Urdu with the small model.</p></div>
+<div class="panel" data-name="Other languages"><h2>Other languages</h2><p>Pick one in Settings, or let Utter detect it. They get spacing and your vocabulary fixes only, because English rules would damage them: “er” is a filler in English but means “he” in German.</p><img src="screenshots/language-list.png" alt="Language list with English, Urdu, Urdu in English letters and Detect automatically at the top" width="709" height="598" loading="lazy"></div>
+  </div>
+</main>
+<footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> <a href="https://github.com/lucasmarkes/hairline">Line drawing by Hairline</a></p></div></footer>
+<script src="pick.js?v=1"></script>
+</body>
+</html>

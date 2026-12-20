@@ -16,6 +16,8 @@ Speech recognition runs **on your own computer** with [faster-whisper](https://g
 so it works offline and your voice never leaves the machine. When you want extra-polished wording,
 flip a switch and **Claude** tidies the text before it's typed.
 
+**[Try the cleanup in your browser](https://hammadashraf96.github.io/utter/)**: hold a key on the website and watch rough speech turn into clean text.
+
 ## ✨ Features
 
 | | |
@@ -228,6 +230,7 @@ python -m unittest discover -s tests -v
 | `utter/output.py` | Clipboard paste into the focused app, beeps |
 | `utter/config.py` | Settings file and Claude key storage |
 | `packaging/windows/` | Builds `Utter.exe` with PyInstaller (`py packaging/windows/build.py`) |
+| `docs/` | The website. `docs/clean.js` copies the rules in `utter/cleanup.py`; `tests/test_site_cleanup.py` checks they agree |
 | `.github/workflows/release-windows.yml` | Pushing a `v*` tag builds `Utter.exe` and publishes the release |
 
 ## ⚠️ Notes
@@ -235,5 +238,7 @@ python -m unittest discover -s tests -v
 - Utter listens for global hotkeys and pastes text, which is what dictation needs, but some
   **corporate security tools flag keyboard hooks**. Run it on your own computer.
 - Holding the push-to-talk key and pressing another key (like Ctrl + C) cancels recording, so normal shortcuts keep working.
+
+The website uses a theme adapted from Ink in [Hallmark](https://github.com/Nutlope/hallmark) (MIT), a token scale after [Astryx](https://github.com/meta/astryx) (MIT) and a [Hairline](https://github.com/lucasmarkes/hairline) drawing (MIT, license in `docs/vendor/`). Its fonts are self-hosted (SIL Open Font License).
 
 <sub>MIT licensed. Utter is an independent project and isn't affiliated with any commercial dictation product.</sub>
