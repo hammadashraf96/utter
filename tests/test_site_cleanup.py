@@ -17,7 +17,7 @@ CASES = [
     ("the umbrella is here er hmm the the the end", "en"),
     ("push it to git hub and learn c++ ok", "en"),
     ("well ,, this is odd ,.  right", "en"),
-    ("um", "en"), ("", "en"), ("yes ok", "en"), ("is it done?", "en"),
+    ("um", "en"), ("", "en"), ("yes ok", "en"), ("is it done?", "en"), ("and so my fellow americans,", "en"),
     ("um kal dheere dheere chalna nayi line phir ghar aa jana", "ur-Latn"),
     ("er theek hai naya paragraph chalo chalein", "ur-Latn"),
     ("کل ہم دیر سے آئیں گے نئی لائن کھانا تیار رکھنا", "ur"),

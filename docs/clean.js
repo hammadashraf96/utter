@@ -32,8 +32,8 @@
       let next = t.replace(/(^|[.!?]\s+|\n\s*)([a-z])/g, (m, a, b) => a + b.toUpperCase());
       if (english) next = next.replace(new RegExp(`(?<!${W})i(?!${W})`, "gu"), "I");
       step("Added capitals", next);
-      if (t.split(/\s+/).length >= 3 && !".!?\n:;)\"'".includes(t.at(-1))) step("Added a full stop", t + ".");
-    } else if (t.split(/\s+/).length >= 3 && !"۔؟!?.\n".includes(t.at(-1))) step("Added a full stop", t + "۔");
+      if (t.split(/\s+/).length >= 3 && !".!?\n:;)\"'".includes(t.at(-1))) step("Added a full stop", t.replace(/,+$/, "") + ".");
+    } else if (t.split(/\s+/).length >= 3 && !"۔؟!?.\n".includes(t.at(-1))) step("Added a full stop", t.replace(/[،,]+$/, "") + "۔");
     return { text: t, did: [...did] };
   }
   if (typeof module !== "undefined") module.exports = clean; else root.clean = clean;

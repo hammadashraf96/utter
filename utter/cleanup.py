@@ -85,7 +85,7 @@ def clean(text: str, replace: dict[str, str] | None = None, language: str | None
     if english or roman:
         t = _capitalize_sentences(t, fix_i=english)
         if len(t.split()) >= 3 and t[-1] not in ".!?\n:;)\"'":
-            t += "."
+            t = t.rstrip(",") + "."
     elif urdu and len(t.split()) >= 3 and t[-1] not in _URDU_END + "\n":
-        t += "۔"
+        t = t.rstrip("،,") + "۔"
     return t
