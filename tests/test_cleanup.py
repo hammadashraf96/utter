@@ -21,6 +21,9 @@ class CleanupTests(unittest.TestCase):
     def test_spacing_and_capitals(self):
         self.assertEqual(clean("the test passed , then i checked yield ."), "The test passed, then I checked yield.")
 
+    def test_trailing_comma_becomes_period(self):
+        self.assertEqual(clean("and so my friends,"), "And so my friends.")
+
     def test_short_text_no_forced_period(self):
         self.assertEqual(clean("thanks"), "Thanks")
 
