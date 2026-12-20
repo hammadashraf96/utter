@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utter: free push-to-talk dictation</title>
+<meta name="description" content="Hold a key, speak, let go, and clean text is typed into the app you are in. Free, and speech recognition runs on your own computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 13v6M12 9v14M17 5v22M22 10v12M27 14v4' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 13v6M11 9v14M17 5v22M23 10v12M29 14v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Utter</a>
+  <nav aria-label="Pages"><a href="try.html">Try it</a><a href="settings.html">Settings</a><a href="languages.html">Languages</a><a href="how.html">How it works</a><a href="install.html">Install</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero container">
+    <div>
+      <h1>Hold a key, speak, and clean text appears</h1>
+      <p class="lead">Utter types what you say into the app you’re in. It’s free, and speech recognition runs on your own computer.</p>
+      <div class="cta"><a class="btn primary" href="https://github.com/hammadashraf96/utter/releases/latest">Download for Windows</a><a class="btn" href="install.html">Mac, Linux and iPhone</a></div>
+    </div>
+    <div class="demo" id="demo" data-state="ready">
+      <div class="doc"><p class="doc-title" id="docTitle">Message to Sam</p><div id="out" aria-live="polite"><p>Can we move the review to Friday? I need one more day on the report.</p></div></div>
+      <div class="talk">
+        <div class="heard"><p class="state" id="state">Example</p><p id="raw">um, can we we move the review to Friday? I need uh one more day on the report.</p></div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <button type="button" class="key" id="hold" hidden>Hold to talk</button>
+        <p class="hint" id="hint" hidden>Press and hold the button, or hold Right Ctrl. This demo plays sample speech and doesn’t use your microphone.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> <a href="https://github.com/lucasmarkes/hairline">Line drawing by Hairline</a></p></div></footer>
+<script src="clean.js?v=1"></script>
+<script src="demo.js?v=1"></script>
+</body>
+</html>

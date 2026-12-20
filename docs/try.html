@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the cleanup | Utter</title>
+<meta name="description" content="Type the way you talk and see what Utter would write. The rules run in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 13v6M12 9v14M17 5v22M22 10v12M27 14v4' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 13v6M11 9v14M17 5v22M23 10v12M29 14v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Utter</a>
+  <nav aria-label="Pages"><a href="try.html" aria-current="page">Try it</a><a href="settings.html">Settings</a><a href="languages.html">Languages</a><a href="how.html">How it works</a><a href="install.html">Install</a></nav>
+</div></header>
+<main id="main" class="page container">
+  <h1 class="title">Try the cleanup</h1>
+  <p class="lead">Type the way you talk, fillers and all. These are the free rules Utter applies to every dictation, running here in your browser.</p>
+  <noscript><p class="note">The live version needs JavaScript. Example: “um I I think we should go” becomes “I think we should go.”</p></noscript>
+  <div class="bench">
+    <div>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="ur-Latn" aria-pressed="false">Roman Urdu</button><button type="button" data-lang="ur" aria-pressed="false">Urdu</button></div>
+      <label for="rough">What you say</label>
+      <textarea id="rough" rows="6" spellcheck="false">um so I I think we should uh ship on Friday. let's tell the team tomorrow scratch that let's tell the team today. new paragraph thanks for for helping</textarea>
+      <p class="label" id="sayLabel">Add a spoken command</p>
+      <div class="chips" id="say" role="group" aria-labelledby="sayLabel"></div>
+      <div class="pair"><div><label for="wrong">Whisper writes</label><input type="text" id="wrong" value="git hub"></div><div><label for="right">You want</label><input type="text" id="right" value="GitHub"></div></div>
+    </div>
+    <div>
+      <p class="label" id="resLabel">What Utter types</p>
+      <div class="result" id="result" aria-live="polite" aria-labelledby="resLabel"></div>
+      <ul class="did" id="did" aria-label="Rules that applied"></ul>
+      <div class="cta"><button type="button" class="btn" id="copy">Copy text</button></div>
+    </div>
+  </div>
+</main>
+<footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> <a href="https://github.com/lucasmarkes/hairline">Line drawing by Hairline</a></p></div></footer>
+<script src="clean.js?v=1"></script>
+<script src="try.js?v=1"></script>
+</body>
+</html>

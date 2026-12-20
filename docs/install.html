@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install | Utter</title>
+<meta name="description" content="Install Utter on Windows, macOS, Linux or iPhone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 13v6M12 9v14M17 5v22M22 10v12M27 14v4' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 13v6M11 9v14M17 5v22M23 10v12M29 14v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Utter</a>
+  <nav aria-label="Pages"><a href="try.html">Try it</a><a href="settings.html">Settings</a><a href="languages.html">Languages</a><a href="how.html">How it works</a><a href="install.html" aria-current="page">Install</a></nav>
+</div></header>
+<main id="main" class="page container">
+  <h1 class="title">Install</h1>
+  <p class="lead">On Windows you download a zip and run it. The other versions build from source.</p>
+  <div class="side" data-pick="Platforms">
+<div class="panel" data-name="Windows" id="windows"><h2>Windows</h2><ol><li>Download the zip from the latest release. It’s about 120 MB.</li><li>Extract it, keep the Utter folder somewhere permanent, and open Utter.exe.</li><li>If Windows says it protected your PC, choose More info, then Run anyway. This appears because the app isn’t code-signed.</li><li>Wait for the speech model to download, about 250 MB. When the icon turns cyan, hold Right Ctrl and talk.</li></ol><a class="btn primary" href="https://github.com/hammadashraf96/utter/releases/latest">Download for Windows</a><p class="small">The download runs on the CPU. For NVIDIA GPU speed, install from source.</p></div>
+<div class="panel" data-name="Windows from source" id="source"><h2>Windows from source</h2><p>You need Python 3.11 or later. The last line is optional and adds NVIDIA GPU support.</p><pre tabindex="0"><code>git clone https://github.com/hammadashraf96/utter.git
+cd utter
+py -m pip install .
+py -m pip install ".[gpu]"</code></pre><p>Then start it:</p><pre tabindex="0"><code>utter</code></pre></div>
+<div class="panel" data-name="macOS and Linux" id="unix"><h2>macOS and Linux</h2><p>You need Python 3.11 or later.</p><pre tabindex="0"><code>git clone https://github.com/hammadashraf96/utter.git
+cd utter
+pip install .
+utter</code></pre><p>On macOS, allow your terminal under System Settings, Privacy &amp; Security, for both Accessibility and Microphone.</p></div>
+<div class="panel" data-name="Mac menu bar app" id="mac"><h2>Mac menu bar app</h2><p>A native app for Apple silicon. Hold Right Option, speak, and let go. You build it with Xcode.</p><a class="btn" href="https://github.com/hammadashraf96/utter/blob/main/ios/README.md">Open the Xcode guide</a></div>
+<div class="panel" data-name="iPhone" id="iphone"><h2>iPhone</h2><p>An app with an Utter keyboard that types your dictation into any app. Whisper runs on the phone. You build it with Xcode.</p><a class="btn" href="https://github.com/hammadashraf96/utter/blob/main/ios/README.md">Open the Xcode guide</a></div>
+  </div>
+</main>
+<footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> <a href="https://github.com/lucasmarkes/hairline">Line drawing by Hairline</a></p></div></footer>
+<script src="pick.js?v=1"></script>
+</body>
+</html>
