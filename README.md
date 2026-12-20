@@ -16,7 +16,7 @@ Speech recognition runs **on your own computer** with [faster-whisper](https://g
 so it works offline and your voice never leaves the machine. When you want extra-polished wording,
 flip a switch and **Claude** tidies the text before it's typed.
 
-**[Try the cleanup in your browser](https://hammadashraf96.github.io/utter/)**: hold a key on the website and watch rough speech turn into clean text.
+**[Try it in your browser](https://hammadashraf96.github.io/utter/)**: hold a key, speak, and see your own words cleaned up. Whisper runs in the page, so your voice stays on your device.
 
 ## ✨ Features
 
