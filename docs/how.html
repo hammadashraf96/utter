@@ -30,11 +30,11 @@
   </div>
   <p class="note">Utter listens for global shortcuts and pastes text, and some corporate security tools flag that. Run it on your own computer.</p>
 </main>
-<footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> <a href="https://github.com/lucasmarkes/hairline">Line drawing by Hairline</a></p></div></footer>
+<footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> Line drawings: our own, on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine</p></div></footer>
 <script src="pick.js?v=1"></script>
 <script type="module">
   const el = document.getElementById("figure");
-  try { (await import("./vendor/hairline-keyboard.js")).keyboard(el, { theme: "light", label: "A keyboard. Move the pointer over it to press keys." }); }
+  try { (await import("./vendor/drawings-how.js?v=1")).dictation(el, { theme: "light", label: "A microphone, a waveform, a page and a window: one sentence from your voice to your document." }); }
   catch { el.remove(); }
 </script>
 </body>

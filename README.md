@@ -239,6 +239,10 @@ python -m unittest discover -s tests -v
   **corporate security tools flag keyboard hooks**. Run it on your own computer.
 - Holding the push-to-talk key and pressing another key (like Ctrl + C) cancels recording, so normal shortcuts keep working.
 
-The website uses a theme adapted from Ink in [Hallmark](https://github.com/Nutlope/hallmark) (MIT), a token scale after [Astryx](https://github.com/meta/astryx) (MIT) and a [Hairline](https://github.com/lucasmarkes/hairline) drawing (MIT, license in `docs/vendor/`). Its fonts are self-hosted (SIL Open Font License).
+The website uses a theme adapted from Ink in [Hallmark](https://github.com/Nutlope/hallmark) (MIT), a token scale after [Astryx](https://github.com/meta/astryx) (MIT) and a drawing of its own on the engine of [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `docs/vendor/`; see Drawings below). Its fonts are self-hosted (SIL Open Font License).
 
 <sub>MIT licensed. Utter is an independent project and isn't affiliated with any commercial dictation product.</sub>
+
+## Drawings
+
+The line drawings in `docs/vendor/drawings-how.js` were made for this site. They are not covered by this repository's license: (c) 2026 Hammad Ashraf, all rights reserved. They are drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, which is MIT licensed (see `docs/vendor/hairline.LICENSE`).
