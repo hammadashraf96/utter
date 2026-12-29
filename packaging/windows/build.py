@@ -23,7 +23,7 @@ nums = ", ".join(str(int(p)) for p in parts)
     StringStruct('FileDescription', 'Utter: push-to-talk dictation'),
     StringStruct('FileVersion', '{__version__}'),
     StringStruct('InternalName', 'Utter'),
-    StringStruct('LegalCopyright', 'MIT License'),
+    StringStruct('LegalCopyright', '(c) 2026 Hammad Ashraf. Use by permission only'),
     StringStruct('OriginalFilename', 'Utter.exe'),
     StringStruct('ProductName', 'Utter'),
     StringStruct('ProductVersion', '{__version__}')])]),

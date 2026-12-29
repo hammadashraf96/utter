@@ -7,7 +7,7 @@ name = "utter"
 version = "0.3.0"
 description = "Free, local push-to-talk dictation: hold a key, speak, and clean text is typed into any app."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "All rights reserved. Use by permission only: see LICENSE" }
 authors = [{ name = "Hammad Ashraf" }]
 requires-python = ">=3.11"
 dependencies = [

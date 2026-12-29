@@ -3,35 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Settings | Utter</title>
 <meta name="description" content="Every Utter settings screen: shortcuts, speech, cleanup, vocabulary and history.">
+<meta name="theme-color" content="#22d3ee">
+<meta property="og:title" content="Settings | Utter">
+<meta property="og:description" content="Every Utter settings screen: shortcuts, speech, cleanup, vocabulary and history.">
+<meta property="og:url" content="https://hammadashraf96.github.io/utter/settings.html">
+<meta property="og:image" content="https://hammadashraf96.github.io/utter/banner.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 13v6M12 9v14M17 5v22M22 10v12M27 14v4' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="motion.css?v=1" />
+<link rel="preload" href="fonts/radio-canada-big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="container">
-  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 13v6M11 9v14M17 5v22M23 10v12M29 14v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Utter</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 13v6M10 9v14M16 5v22M22 10v12M28 14v4" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>Utter</a>
   <nav aria-label="Pages"><a href="try.html">Try it</a><a href="settings.html" aria-current="page">Settings</a><a href="languages.html">Languages</a><a href="how.html">How it works</a><a href="install.html">Install</a></nav>
 </div></header>
-<main id="main" class="page container">
-  <h1 class="title">Settings</h1>
+<main id="main" class="page wrap">
+  <h1>Settings</h1>
   <p class="lead">Utter lives next to the clock. Left-click its icon for Settings, so there are no config files to edit.</p>
-  <div class="side" data-pick="Settings screens">
-<div class="panel" data-name="Tray icon"><h2>See its state at a glance</h2><p>Cyan means ready, pink means recording and yellow means working. Hover to see your shortcuts.</p><img src="screenshots/tray-tooltip.png" alt="Utter’s waveform icon next to the Windows clock, with a tooltip listing the shortcuts" width="520" height="218" loading="lazy"></div>
-<div class="panel" data-name="Right-click menu"><h2>Switch modes or pause</h2><p>Choose local cleanup or Claude polish, pause Utter, open your history, or start it with Windows.</p><img src="screenshots/tray-menu.png" alt="Menu with Settings, Change shortcuts, History, Local cleanup, Claude polish, Pause Utter, Start with Windows and Quit" width="303" height="398" loading="lazy"></div>
-<div class="panel" data-name="Shortcuts"><h2>Press the keys you want</h2><p>Hold Right Ctrl to talk. Ctrl + Alt + Space starts hands-free dictation, and Esc cancels. Click Change and press new keys to replace any of them.</p><img src="screenshots/settings-shortcuts.png" alt="Shortcuts tab: push to talk Right Ctrl, hands-free Ctrl Alt Space, switch mode Ctrl Alt M" width="709" height="598" loading="lazy"></div>
-<div class="panel" data-name="Speech"><h2>Pick a language, model and microphone</h2><p>Larger models are more accurate. Utter uses an NVIDIA GPU if it can, and falls back to the CPU.</p><img src="screenshots/settings-speech.png" alt="Speech tab with language, speech model, microphone and device" width="709" height="598" loading="lazy"></div>
-<div class="panel" data-name="Cleanup"><h2>Free rules, or Claude</h2><p>Local cleanup is free and works offline. Claude polish needs your own API key, which is kept in Windows Credential Manager.</p><img src="screenshots/settings-cleanup.png" alt="Cleanup tab with local cleanup, Claude polish, Claude model and API key" width="709" height="598" loading="lazy"></div>
-<div class="panel" data-name="Vocabulary"><h2>Teach it your words</h2><p>List names and part numbers Whisper should expect, and fixes for words it keeps getting wrong.</p><img src="screenshots/settings-vocabulary.png" alt="Vocabulary tab with words to expect and fixes" width="709" height="598" loading="lazy"></div>
-<div class="panel" data-name="General"><h2>Sounds, clipboard and start-up</h2><p>Turn the beep off, restore your clipboard after pasting, or stop keeping a history.</p><img src="screenshots/settings-general.png" alt="General tab with sounds, clipboard, history and start-up options" width="709" height="598" loading="lazy"></div>
-<div class="panel" data-name="History"><h2>Find something you said</h2><p>Double-click a line to copy it. History is a file on your computer, and you can clear it or turn it off.</p><img src="screenshots/history.png" alt="History window with recent dictations and Copy and Clear buttons" width="1142" height="676" loading="lazy"></div>
-  </div>
+  <div class="pick" aria-label="Settings screens">
+<section class="card" id="tray" data-name="Tray icon"><h2>See its state at a glance</h2><p>The colour of the icon says what Utter is doing. Hover over it to see your shortcuts.</p><div class="tray"><svg viewBox="0 0 64 64" id="trayIcon" color="#22d3ee" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#0b0f14" stroke="currentColor" stroke-width="4"/><path d="M16 27v10M24 21v22M32 14v36M40 22v20M48 28v8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><div><div class="keys"><button type="button" class="key wee" data-tray="ready" data-hex="#22d3ee" data-say="Cyan: ready. Hold your key and talk." aria-pressed="true">Ready</button><button type="button" class="key wee" data-tray="recording" data-hex="#f472b6" data-say="Pink: recording, until you let go." aria-pressed="false">Recording</button><button type="button" class="key wee" data-tray="working" data-hex="#f5d90a" data-say="Yellow: turning your speech into text." aria-pressed="false">Working</button></div><p id="traySay" role="status" style="margin-top:12px">Cyan: ready. Hold your key and talk.</p></div></div><img class="shot" src="screenshots/tray-tooltip.png" alt="Utter’s waveform icon next to the Windows clock, with a tooltip listing the shortcuts" width="520" height="218" loading="lazy"></section>
+<section class="card" id="menu" data-name="Right-click menu"><h2>Switch modes or pause</h2><p>Choose local cleanup or Claude polish, pause Utter, open your history, or start it with Windows.</p><img class="shot" src="screenshots/tray-menu.png" alt="Menu with Settings, Change shortcuts, History, Local cleanup, Claude polish, Pause Utter, Start with Windows and Quit" width="303" height="398" loading="lazy"></section>
+<section class="card" id="shortcuts" data-name="Shortcuts"><h2>Press the keys you want</h2><p>Pick one to see its keys go down, or press them on your own keyboard. In the app, click Change and press new keys to replace any of them.</p><div class="keys" role="group" aria-label="Shortcuts"><button type="button" class="key wee" data-keys="CtrlR" data-say="Hold Right Ctrl while you talk, and let go to type.">Push to talk</button><button type="button" class="key wee" data-keys="Ctrl Alt Space" data-say="Ctrl + Alt + Space starts dictation without holding anything. Press it again to stop.">Hands-free</button><button type="button" class="key wee" data-keys="Ctrl Alt M" data-say="Ctrl + Alt + M switches between local cleanup and Claude polish.">Switch mode</button><button type="button" class="key wee" data-keys="Esc" data-say="Esc throws the recording away.">Cancel</button></div><div class="board" id="board" aria-hidden="true"></div><p id="keySay" role="status">Hold Right Ctrl while you talk, and let go to type.</p><img class="shot" src="screenshots/settings-shortcuts.png" alt="Shortcuts tab: push to talk Right Ctrl, hands-free Ctrl Alt Space, switch mode Ctrl Alt M" width="709" height="598" loading="lazy"></section>
+<section class="card" id="speech" data-name="Speech"><h2>Pick a language, model and microphone</h2><p>Larger models are more accurate. Utter uses an NVIDIA GPU if it can, and falls back to the CPU.</p><img class="shot" src="screenshots/settings-speech.png" alt="Speech tab with language, speech model, microphone and device" width="709" height="598" loading="lazy"></section>
+<section class="card" id="cleanup" data-name="Cleanup"><h2>Free rules, or Claude</h2><p>Local cleanup is free and works offline. Claude polish needs your own API key, which is kept in Windows Credential Manager.</p><img class="shot" src="screenshots/settings-cleanup.png" alt="Cleanup tab with local cleanup, Claude polish, Claude model and API key" width="709" height="598" loading="lazy"></section>
+<section class="card" id="vocabulary" data-name="Vocabulary"><h2>Teach it your words</h2><p>List names and part numbers Whisper should expect, and fixes for words it keeps getting wrong.</p><img class="shot" src="screenshots/settings-vocabulary.png" alt="Vocabulary tab with words to expect and fixes" width="709" height="598" loading="lazy"></section>
+<section class="card" id="general" data-name="General"><h2>Sounds, clipboard and start-up</h2><p>Turn the beep off, restore your clipboard after pasting, or stop keeping a history.</p><img class="shot" src="screenshots/settings-general.png" alt="General tab with sounds, clipboard, history and start-up options" width="709" height="598" loading="lazy"></section>
+<section class="card" id="history" data-name="History"><h2>Find something you said</h2><p>Double-click a line to copy it. History is a file on your computer, and you can clear it or turn it off.</p><img class="shot" src="screenshots/history.png" alt="History window with recent dictations and Copy and Clear buttons" width="1142" height="676" loading="lazy"></section>
+</div>
 </main>
-<footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> Line drawings: our own, on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine</p></div></footer>
-<script src="pick.js?v=1"></script>
-  <script src="motion.js?v=1" defer></script>
+<footer class="foot"><div class="wrap"><p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p><ul><li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li><li><a href="https://github.com/hammadashraf96/utter#credits">Docs and credits</a></li><li><a href="https://hammadashraf96.github.io/">My other work</a></li></ul></div></footer>
+<script type="module" src="site.js"></script>
+<script type="module" src="keys.js"></script>
 </body>
 </html>

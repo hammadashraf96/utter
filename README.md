@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.svg" alt="Utter: hold a key, speak, and clean text appears in any app" width="100%"></p>
+<p align="center"><img src="docs/banner.webp" alt="Utter: hold a key, speak, and clean text appears in any app" width="100%"></p>
 
 <p align="center">
   <img alt="Python" src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white">
@@ -6,7 +6,7 @@
   <img alt="Cost" src="https://img.shields.io/badge/cost-free-4ade80">
   <img alt="Claude" src="https://img.shields.io/badge/polish-Claude%20(optional)-d97757?logo=anthropic&logoColor=white">
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS-555">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-yellow">
+  <img alt="Use" src="https://img.shields.io/badge/use-by%20permission-b30b26">
 </p>
 
 **Utter** is a free, personal voice-dictation tool. Hold a key, say what you want to write, let go,
@@ -15,6 +15,8 @@ and clean text is typed into whatever app you're in: email, Slack, your editor, 
 Speech recognition runs **on your own computer** with [faster-whisper](https://github.com/SYSTRAN/faster-whisper),
 so it works offline and your voice never leaves the machine. When you want extra-polished wording,
 flip a switch and **Claude** tidies the text before it's typed.
+
+It's free, and use is **by permission**: [tell me who you are](https://hammadashraf96.github.io/#contact) before you use it or its code.
 
 **[Try it in your browser](https://hammadashraf96.github.io/utter/)**: hold a key, speak, and see your own words cleaned up. Whisper runs in the page, so your voice stays on your device.
 
@@ -134,7 +136,7 @@ System Settings → Privacy & Security → **Accessibility** and **Microphone**.
 
 ## 🌍 Languages and Roman Urdu
 
-Settings → **Speech** → **Language** lists all 99 languages Whisper knows. Picking one switches to a
+Settings → **Speech** → **Language** lists all 100 languages Whisper knows. Picking one switches to a
 model that understands it (the `.en` models are English-only); the model downloads once, then works offline.
 
 | Language setting | You say | Utter types |
@@ -230,7 +232,7 @@ python -m unittest discover -s tests -v
 | `utter/output.py` | Clipboard paste into the focused app, beeps |
 | `utter/config.py` | Settings file and Claude key storage |
 | `packaging/windows/` | Builds `Utter.exe` with PyInstaller (`py packaging/windows/build.py`) |
-| `docs/` | The website. `docs/clean.js` copies the rules in `utter/cleanup.py`; `tests/test_site_cleanup.py` checks they agree |
+| `docs/` | The website. `docs/clean.js` copies the rules in `utter/cleanup.py`; `tests/test_site_cleanup.py` checks they agree. `node --test tests/*.mjs` checks the rest |
 | `.github/workflows/release-windows.yml` | Pushing a `v*` tag builds `Utter.exe` and publishes the release |
 
 ## ⚠️ Notes
@@ -239,10 +241,16 @@ python -m unittest discover -s tests -v
   **corporate security tools flag keyboard hooks**. Run it on your own computer.
 - Holding the push-to-talk key and pressing another key (like Ctrl + C) cancels recording, so normal shortcuts keep working.
 
-The website uses a theme adapted from Ink in [Hallmark](https://github.com/Nutlope/hallmark) (MIT), a token scale after [Astryx](https://github.com/meta/astryx) (MIT) and a drawing of its own on the engine of [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `docs/vendor/`; see Drawings below). Its fonts are self-hosted (SIL Open Font License).
+## Credits
 
-<sub>MIT licensed. Utter is an independent project and isn't affiliated with any commercial dictation product.</sub>
+The website's design, drawings, animation and code are my own. It uses these, under their own licenses:
 
-## Drawings
+- Fonts: [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One) and [Radio Canada Big](https://fonts.google.com/specimen/Radio+Canada+Big), both SIL Open Font License (texts in `docs/fonts/`)
+- Speech recognition: OpenAI's [Whisper](https://github.com/openai/whisper) models, run by [faster-whisper](https://github.com/SYSTRAN/faster-whisper) in the app and by [Transformers.js](https://github.com/huggingface/transformers.js) on the website
 
-The line drawings in `docs/vendor/drawings-how.js` were made for this site. They are not covered by this repository's license: (c) 2026 Hammad Ashraf, all rights reserved. They are drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, which is MIT licensed (see `docs/vendor/hairline.LICENSE`).
+## License
+
+© 2026 Hammad Ashraf. All rights reserved. Use is by permission only: see [LICENSE](LICENSE), and
+[ask here](https://hammadashraf96.github.io/#contact). Copies released earlier under the MIT License stay under it.
+
+<sub>Utter is an independent project and isn't affiliated with any commercial dictation product.</sub>

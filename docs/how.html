@@ -3,41 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>How it works | Utter</title>
 <meta name="description" content="What happens between holding the key and the text appearing, and what stays on your computer.">
+<meta name="theme-color" content="#22d3ee">
+<meta property="og:title" content="How it works | Utter">
+<meta property="og:description" content="What happens between holding the key and the text appearing, and what stays on your computer.">
+<meta property="og:url" content="https://hammadashraf96.github.io/utter/how.html">
+<meta property="og:image" content="https://hammadashraf96.github.io/utter/banner.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M7 13v6M12 9v14M17 5v22M22 10v12M27 14v4' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/epilogue.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="motion.css?v=1" />
+<link rel="preload" href="fonts/radio-canada-big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="container">
-  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 13v6M11 9v14M17 5v22M23 10v12M29 14v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Utter</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 13v6M10 9v14M16 5v22M22 10v12M28 14v4" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>Utter</a>
   <nav aria-label="Pages"><a href="try.html">Try it</a><a href="settings.html">Settings</a><a href="languages.html">Languages</a><a href="how.html" aria-current="page">How it works</a><a href="install.html">Install</a></nav>
 </div></header>
-<main id="main" class="page container">
-  <h1 class="title">How it works</h1>
+<main id="main" class="page wrap">
+  <h1>How it works</h1>
   <p class="lead">Follow one sentence from your microphone to your document.</p>
-  <div class="how">
-    <div data-pick="Steps">
-<div class="panel" data-name="1. Record"><h2>Record</h2><p>Hold Right Ctrl and talk. Utter records your microphone until you let go. Pressing another key, as in Ctrl + C, cancels the recording, so normal shortcuts keep working.</p></div>
-<div class="panel" data-name="2. Transcribe"><h2>Transcribe</h2><p>faster-whisper turns the recording into text on your GPU or CPU. It works offline once the model is downloaded, and the audio stays on your computer.</p></div>
-<div class="panel" data-name="3. Clean"><h2>Clean</h2><p>Free local rules remove fillers and stutters, fix spacing and capitals, and follow spoken commands such as “new paragraph” and “scratch that”.</p><p><a href="try.html">Try these rules</a></p></div>
-<div class="panel" data-name="4. Polish"><h2>Polish, if you want it</h2><p>Press Ctrl + Alt + M to have Claude fix grammar and flow. This sends the text, not the audio, to Anthropic with your own API key. If Claude can’t be reached, you get the locally cleaned text.</p></div>
-<div class="panel" data-name="5. Type"><h2>Type</h2><p>Utter pastes the text where your cursor is. A local history file keeps what you dictated, and you can turn it off.</p></div>
-    </div>
-    <div class="figure-line" id="figure"></div>
-  </div>
+  <div class="pick" aria-label="Steps">
+<section class="card" id="record" data-name="1. Record"><h2>Record</h2><p>Hold Right Ctrl and talk. Utter records your microphone until you let go. Pressing another key, as in Ctrl + C, cancels the recording, so normal shortcuts keep working.</p><div class="stage"><canvas class="trace" aria-hidden="true"></canvas><p class="say" role="status"></p><div class="row"><button type="button" class="key wee hold">Right Ctrl</button><button type="button" class="key wee cancel">Ctrl + C</button><span>An example, not your microphone</span></div></div></section>
+<section class="card" id="transcribe" data-name="2. Transcribe"><h2>Transcribe</h2><p>faster-whisper turns the recording into text on your GPU or CPU. It works offline once the model is downloaded, and the audio stays on your computer.</p><div class="stage"><canvas class="trace" aria-hidden="true"></canvas><div class="heardat"></div><div class="row"><button type="button" class="key wee again">Run it again</button></div></div></section>
+<section class="card" id="clean" data-name="3. Clean"><h2>Clean</h2><p>Free local rules remove fillers and stutters, fix spacing and capitals, and follow spoken commands such as “new paragraph” and “scratch that”. <a href="try.html">Try these rules</a></p><div class="stage"><canvas class="fall" aria-hidden="true"></canvas><div class="text"></div><div class="row"><button type="button" class="key wee again">Run it again</button></div></div></section>
+<section class="card" id="polish" data-name="4. Polish"><h2>Polish, if you want it</h2><p>Press Ctrl + Alt + M to have Claude fix grammar and flow. If Claude can’t be reached, you get the locally cleaned text.</p><div class="stage"><div class="keys" role="group" aria-label="Mode"><button type="button" class="key wee" data-mode="local" aria-pressed="true">Local cleanup</button><button type="button" class="key wee" data-mode="claude" aria-pressed="false">Claude polish</button></div><p class="text" role="status"></p><dl class="leaves"><dt>Leaves your computer</dt><dd class="sent">Nothing</dd><dt>Your recording</dt><dd>Stays here either way</dd></dl><p class="small">Example wording. Claude’s own may differ.</p></div></section>
+<section class="card" id="type" data-name="5. Type"><h2>Type</h2><p>Utter pastes the text where your cursor is. A local history file keeps what you dictated, and you can turn it off.</p><div class="stage"><div class="win"><b>New message</b><p></p></div><p class="kept" role="status"></p><div class="row"><button type="button" class="key wee again">Run it again</button><button type="button" class="key wee" data-keep aria-pressed="true">Keep history</button></div></div></section>
+</div>
   <p class="note">Utter listens for global shortcuts and pastes text, and some corporate security tools flag that. Run it on your own computer.</p>
 </main>
-<footer><div class="container"><p>Free and open source under the MIT license. Utter isn’t affiliated with any commercial dictation product.</p><p><a href="https://github.com/hammadashraf96/utter">Code</a> <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a> Line drawings: our own, on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine</p></div></footer>
-<script src="pick.js?v=1"></script>
-<script type="module">
-  const el = document.getElementById("figure");
-  try { (await import("./vendor/drawings-how.js?v=2")).dictation(el, { theme: "light", label: "A microphone, a waveform, a page and a window: one sentence from your voice to your document." }); }
-  catch { el.remove(); }
-</script>
-  <script src="motion.js?v=1" defer></script>
+<footer class="foot"><div class="wrap"><p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p><ul><li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li><li><a href="https://github.com/hammadashraf96/utter#credits">Docs and credits</a></li><li><a href="https://hammadashraf96.github.io/">My other work</a></li></ul></div></footer>
+<script src="clean.js?v=3"></script>
+<script type="module" src="site.js"></script>
+<script type="module" src="how.js"></script>
 </body>
 </html>
