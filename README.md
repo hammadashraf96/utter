@@ -6,7 +6,7 @@
   <img alt="Cost" src="https://img.shields.io/badge/cost-free-4ade80">
   <img alt="Claude" src="https://img.shields.io/badge/polish-Claude%20(optional)-d97757?logo=anthropic&logoColor=white">
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS-555">
-  <img alt="Use" src="https://img.shields.io/badge/use-by%20permission-b30b26">
+  <img alt="License" src="https://img.shields.io/badge/license-free%20for%20people%20%26%20small%20teams-b30b26">
 </p>
 
 **Utter** is a free, personal voice-dictation tool. Hold a key, say what you want to write, let go,
@@ -16,7 +16,7 @@ Speech recognition runs **on your own computer** with [faster-whisper](https://g
 so it works offline and your voice never leaves the machine. When you want extra-polished wording,
 flip a switch and **Claude** tidies the text before it's typed.
 
-It's free, and use is **by permission**: [tell me who you are](https://hammadashraf96.github.io/#contact) before you use it or its code.
+It's free for people and small teams. Companies of 4 or more [pay](#license).
 
 **[Try it in your browser](https://hammadashraf96.github.io/utter/)**: hold a key, speak, and see your own words cleaned up. Whisper runs in the page, so your voice stays on your device.
 
@@ -250,7 +250,6 @@ The website's design, drawings, animation and code are my own. It uses these, un
 
 ## License
 
-© 2026 Hammad Ashraf. All rights reserved. Use is by permission only: see [LICENSE](LICENSE), and
-[ask here](https://hammadashraf96.github.io/#contact). Copies released earlier under the MIT License stay under it.
+© 2026 Hammad Ashraf. Free for a person or freelancer (paid work included), a company of 3 people or fewer, and a nonprofit. A company of 4 or more needs a license: $25 a month for each person who uses it, no minimum. [Write to buy one](https://hammadashraf96.github.io/#contact). The full terms are in [LICENSE](LICENSE). Copies released earlier under the MIT License stay under it.
 
 <sub>Utter is an independent project and isn't affiliated with any commercial dictation product.</sub>
